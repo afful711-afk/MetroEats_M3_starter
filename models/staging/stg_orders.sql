@@ -1,0 +1,26 @@
+select
+    cast(source_row_id as bigint) as source_row_id,
+    cast(order_id as integer) as order_id,
+    cast(order_datetime as timestamp) as order_datetime,
+    cast(customer_id as integer) as customer_id,
+    trim(customer_name) as customer_name,
+    nullif(trim(customer_email), '') as customer_email,
+    trim(customer_city) as customer_city,
+    trim(cast(customer_zip as varchar)) as customer_zip,
+    upper(trim(customer_state)) as customer_state,
+    cast(restaurant_id as integer) as restaurant_id,
+    trim(restaurant_name) as restaurant_name,
+    lower(trim(restaurant_cuisine)) as restaurant_cuisine,
+    cast(driver_id as integer) as driver_id,
+    cast(item_id as integer) as item_id,
+    trim(item_name) as item_name,
+    lower(trim(item_category)) as item_category,
+    cast(unit_price as decimal(10,2)) as unit_price,
+    cast(quantity as integer) as quantity,
+    cast(line_total as decimal(12,2)) as line_total,
+    cast(nullif(trim(cast(discount as varchar)), '') as decimal(10,2)) as discount,
+    cast(nullif(trim(cast(tip as varchar)), '') as decimal(10,2)) as tip,
+    lower(trim(payment_method)) as payment_method,
+    lower(trim(order_status)) as order_status
+from {{ source('metroeats_raw', 'fp_orders') }}
+

@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: Customer dimension preserving Type 2 history.
+    columns:
+      - name: customer_key
+        description: Unique key for each customer version.
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+
+  - name: dim_restaurant
+    description: Restaurant dimension preserving distinct source IDs.
+    columns:
+      - name: restaurant_key
+        tests:
+          - unique
+          - not_null
+      - name: restaurant_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_driver
+    description: Delivery driver dimension.
+    columns:
+      - name: driver_key
+        tests:
+          - unique
+          - not_null
+      - name: driver_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_menu_item
+    description: Menu item dimension with catalog restaurant details.
+    columns:
+      - name: menu_item_key
+        tests:
+          - unique
+          - not_null
+      - name: item_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: Continuous calendar for the transaction period.
+    columns:
+      - name: date_key
+        tests:
+          - unique
+          - not_null
+      - name: full_date
+        tests:
+          - unique
+          - not_null

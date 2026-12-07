@@ -1,0 +1,14 @@
+version: 2
+models:
+  - name: stg_customers
+    columns:
+      - name: customer_id
+        description: One row per customer; duplicate IDs would multiply matched orders and inflate gross ordered value.
+        tests:
+          - unique
+          - not_null
+      - name: loyalty_tier
+        description: Standardized membership label; invalid labels would split customer segments in reporting.
+        tests:
+          - accepted_values:
+              values: ['bronze', 'silver', 'gold']
